@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<nmaprun scanner="nmap" args="nmap -oX basic.xml 192.0.2.10" start="1710000000" version="7.95">
+  <host starttime="1710000001" endtime="1710000010">
+    <status state="up" reason="syn-ack"/>
+    <address addr="192.0.2.10" addrtype="ipv4" vendor="Example"/>
+    <address addr="2001:db8::10" addrtype="ipv6"/>
+    <hostnames>
+      <hostname name="web1.example.test" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="9.6" conf="10">
+          <cpe>cpe:/a:openbsd:openssh:9.6</cpe>
+        </service>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack"/>
+        <service name="https" product="nginx" version="1.24" tunnel="ssl" conf="10"/>
+        <script id="ssl-cert" output="Subject: commonName=web1.example.test">
+          <table key="subject">
+            <elem key="commonName">web1.example.test</elem>
+          </table>
+        </script>
+      </port>
+      <port protocol="udp" portid="161">
+        <state state="open" reason="udp-response"/>
+        <service name="snmp" product="net-snmp" conf="8"/>
+        <script id="snmp-info" output="public community accepted"/>
+      </port>
+    </ports>
+    <hostscript>
+      <script id="smb-os-discovery" output="Windows host"/>
+    </hostscript>
+    <os>
+      <osmatch name="Linux 5.x" accuracy="96" line="12345">
+        <osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="5.X" accuracy="96">
+          <cpe>cpe:/o:linux:linux_kernel:5</cpe>
+        </osclass>
+      </osmatch>
+    </os>
+    <times srtt="12345"/>
+  </host>
+  <host>
+    <status state="down" reason="no-response"/>
+    <address addr="192.0.2.11" addrtype="ipv4"/>
+  </host>
+</nmaprun>
