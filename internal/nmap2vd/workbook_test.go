@@ -4,6 +4,7 @@ import (
 	"encoding/csv"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -40,6 +41,13 @@ func TestWriteWorkbook(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(outdir, "vd-open.sh")); err != nil {
 		t.Fatalf("vd-open.sh missing: %v", err)
+	}
+	script, err := os.ReadFile(filepath.Join(outdir, "vd-open.sh"))
+	if err != nil {
+		t.Fatalf("read vd-open.sh: %v", err)
+	}
+	if strings.Contains(string(script), "--play") {
+		t.Fatalf("vd-open.sh contains --play; helper should open stable TSV sheets only")
 	}
 }
 

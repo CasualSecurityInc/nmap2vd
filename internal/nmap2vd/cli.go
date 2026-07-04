@@ -108,13 +108,7 @@ func runOpen(args []string) error {
 	if len(sheets) == 0 {
 		return fmt.Errorf("no TSV sheets found under %s", filepath.Join(outdir, "sheets"))
 	}
-	cmdArgs := []string{}
-	overview := filepath.Join(outdir, "views", "overview.vdj")
-	if _, err := os.Stat(overview); err == nil {
-		cmdArgs = append(cmdArgs, "--play", overview)
-	}
-	cmdArgs = append(cmdArgs, sheets...)
-	cmd := exec.Command("vd", cmdArgs...)
+	cmd := exec.Command("vd", sheets...)
 	cmd.Stdin = os.Stdin
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr

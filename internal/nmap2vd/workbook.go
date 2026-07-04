@@ -328,11 +328,11 @@ func writeReadme(outdir string, kind WorkbookKind) error {
 }
 
 func writeOpenScripts(outdir string) error {
-	sh := "#!/bin/sh\nset -eu\ncd \"$(dirname \"$0\")\"\nif [ -f views/overview.vdj ]; then\n  exec vd --play views/overview.vdj sheets/*.tsv\nfi\nexec vd sheets/*.tsv\n"
+	sh := "#!/bin/sh\nset -eu\ncd \"$(dirname \"$0\")\"\nexec vd sheets/*.tsv\n"
 	if err := os.WriteFile(filepath.Join(outdir, "vd-open.sh"), []byte(sh), 0o755); err != nil {
 		return fmt.Errorf("write vd-open.sh: %w", err)
 	}
-	ps1 := "Set-Location $PSScriptRoot\nif (Test-Path views/overview.vdj) {\n  vd --play views/overview.vdj sheets/*.tsv\n} else {\n  vd sheets/*.tsv\n}\n"
+	ps1 := "Set-Location $PSScriptRoot\nvd sheets/*.tsv\n"
 	if err := os.WriteFile(filepath.Join(outdir, "vd-open.ps1"), []byte(ps1), 0o644); err != nil {
 		return fmt.Errorf("write vd-open.ps1: %w", err)
 	}
